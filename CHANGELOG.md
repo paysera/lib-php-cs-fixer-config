@@ -11,6 +11,18 @@ Semantic Versioning is maintained only for the following:
 The fixers themselves can change their behavior on any update.
 New fixers could be added with minor releases, this would require changes in configuration if migration mode is used.
 
+## 3.2.1
+
+### Fixed
+- `Paysera/php_basic_code_style_default_values_in_constructor` no longer breaks a typed property whose type is
+  an intersection (`A&B`), a union (`int|string`), a DNF type (`(A&B)|null`) or a fully qualified class name
+  (`\Foo\Bar`). It cut the declaration after the first type token and moved the rest into the constructor, so the
+  result did not parse and php-cs-fixer stopped with exit code 64. It now finds the property's variable after any type,
+  and moves only a default value that follows `=`. A declaration of several properties (`private $a = 1, $b = 2;`)
+  stays as it is.
+- The same fixer no longer treats `public final function`, `public abstract function` and `public final const`
+  as a property. It moved an assignment from such a method's body or parameters into the constructor.
+
 ## 3.2.0
 
 ### Added

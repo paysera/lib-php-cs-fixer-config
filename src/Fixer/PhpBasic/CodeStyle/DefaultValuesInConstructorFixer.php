@@ -92,7 +92,7 @@ PHP,
             $subsequentDeclarativeToken = $tokens->getNextMeaningfulToken($key);
 
             // @TODO: PHP 7.4 support, drop condition when there will be no PHP 7.4 support.
-            $tokenKinds = [T_STATIC, T_FUNCTION];
+            $tokenKinds = [T_STATIC, T_FUNCTION, T_FINAL, T_ABSTRACT];
             if (defined('T_READONLY')) {
                 $tokenKinds[] = T_READONLY;
             }
@@ -101,22 +101,19 @@ PHP,
                 $token->isGivenKind([T_PUBLIC, T_PROTECTED, T_PRIVATE])
                 && !$tokens[$subsequentDeclarativeToken]->isGivenKind($tokenKinds)
             ) {
-                $propertyNameIndex = $tokens->getNextNonWhitespace($key);
-                $endOfPropertyDeclarationSemicolon = $tokens->getNextTokenOfKind($key, [';']);
-
-                if ($tokens[$propertyNameIndex]->isGivenKind(T_CONST)) {
+                if ($tokens[$tokens->getNextMeaningfulToken($key)]->isGivenKind(T_CONST)) {
                     continue;
                 }
 
-                if ($tokens[$propertyNameIndex]->isGivenKind(10022)) {
-                    $propertyNameIndex = $tokens->getNextNonWhitespace($propertyNameIndex);
-                }
+                $endOfPropertyDeclarationSemicolon = $tokens->getNextTokenOfKind($key, [';']);
+                $propertyNameIndex = $tokens->getNextTokenOfKind($key, [[T_VARIABLE]]);
 
-                if (!$tokens[$propertyNameIndex]->isGivenKind(T_VARIABLE)) {
-                    $propertyNameIndex = $tokens->getNextNonWhitespace($propertyNameIndex);
-                }
-
-                if ($tokens[$tokens->getNextMeaningfulToken($propertyNameIndex)]->equals(';')) {
+                if (
+                    $propertyNameIndex === null
+                    || $propertyNameIndex > $endOfPropertyDeclarationSemicolon
+                    || !$tokens[$tokens->getNextMeaningfulToken($propertyNameIndex)]->equals('=')
+                    || $this->declaresSeveralProperties($tokens, $propertyNameIndex, $endOfPropertyDeclarationSemicolon)
+                ) {
                     continue;
                 }
 
@@ -207,6 +204,13 @@ PHP,
 
             $tokens->getPrevMeaningfulToken($index + 1);
         }
+    }
+
+    private function declaresSeveralProperties(Tokens $tokens, int $propertyNameIndex, int $endIndex): bool
+    {
+        $nextVariableIndex = $tokens->getNextTokenOfKind($propertyNameIndex, [[T_VARIABLE]]);
+
+        return $nextVariableIndex !== null && $nextVariableIndex < $endIndex;
     }
 
     private function isEndOfPropertiesDeclaration(int $key, Tokens $tokens, Token $token): bool

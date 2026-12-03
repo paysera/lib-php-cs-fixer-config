@@ -400,7 +400,78 @@ final class DefaultValuesInConstructorFixerTest extends AbstractPayseraFixerTest
                 ',
                 null,
             ],
-
+            [
+                '<?php
+                class Sample
+                {
+                    private \\Countable $countable;
+                
+                    public function doSomething()
+                    {
+                    }
+                }',
+                null,
+            ],
+            [
+                '<?php
+                class Sample
+                {
+                    private ?\\App\\Entity\\User $user;
+                
+                    public function __construct()
+                    {
+                        $this->user = null;
+                    }
+                
+                    public function doSomething()
+                    {
+                    }
+                }',
+                '<?php
+                class Sample
+                {
+                    private ?\\App\\Entity\\User $user = null;
+                
+                    public function doSomething()
+                    {
+                    }
+                }',
+            ],
+            [
+                '<?php
+                class Sample
+                {
+                    private $first = 1, $second = 2;
+                
+                    public function doSomething()
+                    {
+                    }
+                }',
+                null,
+            ],
+            [
+                '<?php
+                abstract class Sample
+                {
+                    public final function doSomething()
+                    {
+                        $value = 1;
+                    }
+                
+                    abstract public function doOther($value = 1);
+                }',
+                null,
+            ],
+            [
+                '<?php
+                class Sample
+                {
+                    use SomeTrait {
+                        doSomething as public;
+                    }
+                }',
+                null,
+            ],
         ];
 
         if (
@@ -460,6 +531,128 @@ final class DefaultValuesInConstructorFixerTest extends AbstractPayseraFixerTest
             ];
 
             $data = array_merge($data, $php74);
+        }
+
+        if (PHP_VERSION_ID >= 80000) {
+            $data = array_merge($data, [
+                [
+                    '<?php
+                class Sample
+                {
+                    private int|string $value;
+                
+                    public function doSomething()
+                    {
+                    }
+                }',
+                    null,
+                ],
+                [
+                    '<?php
+                class Sample
+                {
+                    private int|string $value;
+                
+                    public function __construct()
+                    {
+                        $this->value = 1;
+                    }
+                
+                    public function doSomething()
+                    {
+                    }
+                }',
+                    '<?php
+                class Sample
+                {
+                    private int|string $value = 1;
+                
+                    public function doSomething()
+                    {
+                    }
+                }',
+                ],
+            ]);
+        }
+
+        if (PHP_VERSION_ID >= 80100) {
+            $data = array_merge($data, [
+                [
+                    '<?php
+                class Sample
+                {
+                    private MockObject&\\Countable $mock;
+                
+                    public function doSomething()
+                    {
+                    }
+                }',
+                    null,
+                ],
+                [
+                    '<?php
+                class Sample
+                {
+                    private MockObject&Countable $mock;
+                
+                    public function doSomething()
+                    {
+                    }
+                }',
+                    null,
+                ],
+                [
+                    '<?php
+                class Sample
+                {
+                    final public const FIRST = 1;
+                    public final const SECOND = 2;
+                }',
+                    null,
+                ],
+            ]);
+        }
+
+        if (PHP_VERSION_ID >= 80200) {
+            $data = array_merge($data, [
+                [
+                    '<?php
+                class Sample
+                {
+                    private (MockObject&Countable)|null $mock;
+                
+                    public function doSomething()
+                    {
+                    }
+                }',
+                    null,
+                ],
+                [
+                    '<?php
+                class Sample
+                {
+                    private (MockObject&Countable)|null $mock;
+                
+                    public function __construct()
+                    {
+                        $this->mock = null;
+                    }
+                
+                    public function doSomething()
+                    {
+                    }
+                }',
+                    '<?php
+                class Sample
+                {
+                    private (MockObject&Countable)|null $mock = null;
+                
+                    public function doSomething()
+                    {
+                    }
+                }',
+                ],
+            ]);
         }
 
         return $data;
