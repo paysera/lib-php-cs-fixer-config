@@ -11,6 +11,7 @@ use PhpCsFixer\Fixer\WhitespacesAwareFixerInterface;
 use PhpCsFixer\FixerDefinition\CodeSample;
 use PhpCsFixer\FixerDefinition\FixerDefinition;
 use PhpCsFixer\FixerDefinition\FixerDefinitionInterface;
+use PhpCsFixer\Tokenizer\CT;
 use PhpCsFixer\Tokenizer\Token;
 use PhpCsFixer\Tokenizer\Tokens;
 use SplFileInfo;
@@ -156,7 +157,7 @@ PHP,
         $currentParenthesesEndIndex = $parenthesesEndIndex;
         $docBlock = new DocBlock($tokens[$docBlockIndex]->getContent());
         for ($i = $parenthesesEndIndex; $i > $parenthesesStartIndex; $i--) {
-            if (!$tokens[$i]->isGivenKind(T_VARIABLE)) {
+            if (!$tokens[$i]->isGivenKind(T_VARIABLE) || $this->isByReferenceOrVariadic($tokens, $i)) {
                 continue;
             }
 
@@ -196,7 +197,8 @@ PHP,
                         $argumentType = trim(implode('', array_diff($argumentTypes, ['null'])));
                         if (
                             $tokens[$i]->isGivenKind(T_VARIABLE)
-                            && !$tokens[$previousTokenIndex]->isGivenKind(10005)
+                            && !$tokens[$previousTokenIndex]->isGivenKind([T_CALLABLE, CT::T_ARRAY_TYPEHINT])
+                            && $this->isNativeTypeHint($argumentType)
                         ) {
                             $tokens->insertSlices([
                                 $i => [
@@ -220,6 +222,34 @@ PHP,
                 }
             }
         }
+    }
+
+    private function isByReferenceOrVariadic(Tokens $tokens, int $variableIndex): bool
+    {
+        $previousToken = $tokens[$tokens->getPrevMeaningfulToken($variableIndex)];
+
+        return in_array($previousToken->getContent(), ['&', '...'], true);
+    }
+
+    private function isNativeTypeHint(string $type): bool
+    {
+        $pseudoTypes = [
+            'list',
+            'null',
+            'never',
+            'static',
+            'true',
+            'false',
+            'scalar',
+            'numeric',
+            'number',
+            'boolean',
+            'integer',
+            'double',
+        ];
+
+        return preg_match('#^\??\\\\?[a-zA-Z_]\w*(?:\\\\[a-zA-Z_]\w*)*$#', $type) === 1
+            && !in_array(strtolower(ltrim($type, '?')), $pseudoTypes, true);
     }
 
     private function isAnnotationWrongFormat(string $variable, string $content): bool
