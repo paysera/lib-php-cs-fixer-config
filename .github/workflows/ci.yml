@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+permissions:
+  contents: read
+
+jobs:
+  phpunit:
+    name: Run tests on ${{ matrix.php-version }} with ${{ matrix.dependency-versions }} dependencies
+    runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.allowed-to-fail == true }}
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version:
+          - '7.4'
+          - '8.1'
+          - '8.2'
+          - '8.3'
+          - '8.4'
+        dependency-versions:
+          - 'lowest'
+          - 'highest'
+        include:
+          - php-version: '7.4'
+            dependency-versions: 'lowest'
+            allowed-to-fail: true
+          - php-version: '7.4'
+            dependency-versions: 'highest'
+            allowed-to-fail: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          coverage: none
+
+      - name: Allow packages with security advisories
+        run: composer config policy.advisories.block false
+
+      - name: Install lowest dependencies
+        if: matrix.dependency-versions == 'lowest'
+        run: composer update --prefer-lowest --prefer-stable --no-interaction --no-progress
+
+      - name: Install highest dependencies
+        if: matrix.dependency-versions == 'highest'
+        run: composer update --no-interaction --no-progress
+
+      - name: Run tests
+        run: bin/phpunit
