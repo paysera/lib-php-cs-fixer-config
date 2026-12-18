@@ -13,7 +13,7 @@ New fixers could be added with minor releases, this would require changes in con
 
 ## 3.2.1
 
-### Fixed
+### Changed
 - Declared `symfony/filesystem`, which `PhpCsFixerConfigProvider::copyPhpCs()` uses (`^3.4 || ^4.4 || ^5.4.56 || ^6.4.50 || ^7.4.23 || ^8.1.11`; the 5.4+ floors exclude the versions affected by CVE-2026-135803).
 
 ## 3.2.0
