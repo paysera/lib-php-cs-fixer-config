@@ -14,7 +14,7 @@ final class TypeHintingArgumentsFixerTest extends AbstractPayseraFixerTestCase
     /**
      * @dataProvider provideCases
      */
-    public function testFix(string $expected, string $input = null)
+    public function testFix(string $expected, ?string $input = null)
     {
         $this->doTest($expected, $input);
     }

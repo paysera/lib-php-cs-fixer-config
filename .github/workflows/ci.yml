@@ -13,7 +13,6 @@ jobs:
   phpunit:
     name: Run tests on ${{ matrix.php-version }} with ${{ matrix.dependency-versions }} dependencies
     runs-on: ubuntu-latest
-    continue-on-error: ${{ matrix.allowed-to-fail == true }}
     strategy:
       fail-fast: false
       matrix:
@@ -23,16 +22,10 @@ jobs:
           - '8.2'
           - '8.3'
           - '8.4'
+          - '8.5'
         dependency-versions:
           - 'lowest'
           - 'highest'
-        include:
-          - php-version: '7.4'
-            dependency-versions: 'lowest'
-            allowed-to-fail: true
-          - php-version: '7.4'
-            dependency-versions: 'highest'
-            allowed-to-fail: true
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -42,6 +35,7 @@ jobs:
         with:
           php-version: ${{ matrix.php-version }}
           coverage: none
+          ini-values: error_reporting=${{ matrix.dependency-versions == 'highest' && 'E_ALL' || 'E_ALL & ~E_DEPRECATED' }}
 
       - name: Allow packages with security advisories
         run: composer config policy.advisories.block false

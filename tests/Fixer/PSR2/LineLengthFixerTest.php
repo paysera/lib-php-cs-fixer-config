@@ -13,7 +13,7 @@ final class LineLengthFixerTest extends AbstractPayseraFixerTestCase
     /**
      * @dataProvider provideFixCases
      */
-    public function testFix(string $expected, string $input = null)
+    public function testFix(string $expected, ?string $input = null)
     {
         $this->fixer->configure(['limits' => ['soft_limit' => 80, 'hard_limit' => 119]]);
         $this->doTest($expected, $input);

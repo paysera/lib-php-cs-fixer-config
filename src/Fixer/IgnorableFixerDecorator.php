@@ -74,7 +74,7 @@ final class IgnorableFixerDecorator implements
         $this->innerFixer->fix($file, $tokens);
     }
 
-    public function configure(array $configuration = null): void
+    public function configure(?array $configuration = null): void
     {
         if (!$this->innerFixer instanceof ConfigurableFixerInterface) {
             throw new InvalidFixerConfigurationException($this->getName(), 'Is not configurable.');

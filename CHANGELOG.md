@@ -14,7 +14,12 @@ New fixers could be added with minor releases, this would require changes in con
 ## 3.2.1
 
 ### Changed
-- Declared `symfony/filesystem`, which `PhpCsFixerConfigProvider::copyPhpCs()` uses (`^3.4 || ^4.4 || ^5.4.56 || ^6.4.50 || ^7.4.23 || ^8.1.11`; the 5.4+ floors exclude the versions affected by CVE-2026-135803).
+- `PhpCsFixerConfigProvider::copyPhpCs()` copies the files with PHP's own `copy()` and no longer uses `symfony/filesystem`,
+  which `composer.json` did not declare. It still leaves a project's file alone unless the default one is newer.
+  If a file cannot be copied, it throws `RuntimeException` instead of Symfony's `IOException`, which extends it.
+
+### Fixed
+- The fixers no longer trigger PHP 8.4's "Implicitly marking parameter as nullable is deprecated" notices.
 
 ## 3.2.0
 

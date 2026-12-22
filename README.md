@@ -1,4 +1,4 @@
-# lib-php-cs-fixer-config ![](https://travis-ci.org/paysera/lib-php-cs-fixer-config.svg?branch=master)
+# lib-php-cs-fixer-config [![CI](https://github.com/paysera/lib-php-cs-fixer-config/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/paysera/lib-php-cs-fixer-config/actions/workflows/ci.yml)
 Library helps to fix PHP code to conform [Paysera PHP style guide](https://github.com/paysera/php-style-guide).
 
 ## Installation
@@ -48,8 +48,8 @@ For comments or suggestions for developers you should use default `php-cs-fixer.
 
 For automatic checks there might be some false-positives so `php-cs-fixer-risky.php` should be used in such cases.
 
-You can look at `.travis.yml` file in this repository for integration with travis on each pull request of your repository
-(this will run the checks only for changed files).
+To check only the files a pull request changes, run `paysera-php-cs-fixer fix --config=php-cs-fixer-risky.php --dry-run --stop-on-violation --using-cache=no --path-mode=intersection`
+in your CI, followed by the list of changed files.
 
 ## Usage
 

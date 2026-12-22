@@ -13,7 +13,7 @@ final class DefaultValuesInConstructorFixerTest extends AbstractPayseraFixerTest
     /**
      * @dataProvider provideCases
      */
-    public function testFix(string $expected, string $input = null)
+    public function testFix(string $expected, ?string $input = null)
     {
         $this->doTest($expected, $input);
     }
@@ -73,36 +73,6 @@ final class DefaultValuesInConstructorFixerTest extends AbstractPayseraFixerTest
                     private $defaultArray = [];
                     private $defaultInteger = 1;
                     private $defaultVariable;
-                
-                    public function doSomething()
-                    {
-                    }
-                }',
-            ],
-            [
-                '<?php
-                class Sample
-                {
-                    private $defaultArray;
-                    private $defaultInteger;
-                    private readonly string $defaultVariable;
-                
-                    public function __construct()
-                    {
-                        $this->defaultArray = [];
-                        $this->defaultInteger = 1;
-                    }
-                
-                    public function doSomething()
-                    {
-                    }
-                }',
-                '<?php
-                class Sample
-                {
-                    private $defaultArray = [];
-                    private $defaultInteger = 1;
-                    private readonly string $defaultVariable;
                 
                     public function doSomething()
                     {
@@ -460,6 +430,39 @@ final class DefaultValuesInConstructorFixerTest extends AbstractPayseraFixerTest
             ];
 
             $data = array_merge($data, $php74);
+        }
+
+        if (PHP_VERSION_ID >= 80100) {
+            $data[] = [
+                '<?php
+                class Sample
+                {
+                    private $defaultArray;
+                    private $defaultInteger;
+                    private readonly string $defaultVariable;
+                
+                    public function __construct()
+                    {
+                        $this->defaultArray = [];
+                        $this->defaultInteger = 1;
+                    }
+                
+                    public function doSomething()
+                    {
+                    }
+                }',
+                '<?php
+                class Sample
+                {
+                    private $defaultArray = [];
+                    private $defaultInteger = 1;
+                    private readonly string $defaultVariable;
+                
+                    public function doSomething()
+                    {
+                    }
+                }',
+            ];
         }
 
         return $data;

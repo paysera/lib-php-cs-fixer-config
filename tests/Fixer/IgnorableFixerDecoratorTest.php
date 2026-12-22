@@ -20,7 +20,7 @@ class IgnorableFixerDecoratorTest extends AbstractPayseraFixerTestCase
      *
      * @throws Exception
      */
-    public function testFix(string $expected, string $input = null)
+    public function testFix(string $expected, ?string $input = null)
     {
         $filename = __DIR__ . '/tmp/input.php';
         if (file_put_contents($filename, $input ?? $expected) === false) {
