@@ -198,6 +198,88 @@ final class TypeHintingArgumentsFixerTest extends AbstractPayseraFixerTestCase
                 }',
                 null,
             ],
+            'by-reference argument with native type and generic docblock type' => [
+                '<?php
+                class Sample
+                {
+                    /**
+                     * @param array<int, bool|int|float|string|null> $values
+                     */
+                    private function swap(array &$values, int $a, int $b): void
+                    {
+                    }
+                }',
+            ],
+            'by-reference argument with native class type' => [
+                '<?php
+                class Sample
+                {
+                    /**
+                     * @param Value $value
+                     */
+                    public function update(Value &$value)
+                    {
+                    }
+                }',
+            ],
+            'by-reference and variadic arguments without native type' => [
+                '<?php
+                class Sample
+                {
+                    /**
+                     * @param Value $value
+                     * @param string|null $names
+                     */
+                    public function update(&$value, ...$names)
+                    {
+                    }
+                }',
+            ],
+            'arguments with native types that are not class names' => [
+                '<?php
+                class Sample
+                {
+                    /**
+                     * @param \\Closure $callback
+                     * @param array $values
+                     * @param Value $value
+                     * @param \\Closure $handler
+                     * @param Value $items
+                     */
+                    public function update(callable &$callback, array &$values, ?Value &$value, callable $handler, Value ...$items)
+                    {
+                    }
+                }',
+            ],
+            'pseudo type in docblock' => [
+                '<?php
+                class Sample
+                {
+                    /**
+                     * @param list $items
+                     * @param integer $count
+                     * @param false|null $flag
+                     * @param true $ok
+                     * @param NULL $nothing
+                     */
+                    public function set($items, $count, $flag = null, $ok, $nothing)
+                    {
+                    }
+                }',
+            ],
+            'docblock type that is not a native type' => [
+                '<?php
+                class Sample
+                {
+                    /**
+                     * @param array<int, string> $values
+                     * @param non-empty-string $name
+                     */
+                    public function set($values, $name)
+                    {
+                    }
+                }',
+            ],
         ];
     }
 

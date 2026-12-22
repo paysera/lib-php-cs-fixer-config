@@ -11,6 +11,17 @@ Semantic Versioning is maintained only for the following:
 The fixers themselves can change their behavior on any update.
 New fixers could be added with minor releases, this would require changes in configuration if migration mode is used.
 
+## 3.2.1
+
+### Fixed
+- `Paysera/php_basic_feature_type_hinting_arguments` no longer breaks a by-reference (`&$value`) or variadic
+  (`...$values`) argument. It put the docblock type between `&` or `...` and the variable, also when the argument
+  already had a native type, so the result did not parse and php-cs-fixer skipped the file.
+  It now leaves such arguments as they are.
+- The same fixer no longer adds a second type to an argument typed `callable`,
+  and no longer copies a docblock type that PHP cannot use as a native type,
+  such as `array<int, string>`, `non-empty-string`, `list`, `integer`, `null` or `false`.
+
 ## 3.2.0
 
 ### Added
