@@ -89,7 +89,7 @@ PHP,
         return $tokens->isTokenKindFound(T_STRING);
     }
 
-    public function configure(array $configuration = null): void
+    public function configure(?array $configuration = null): void
     {
         $this->configureConfigurableFixerTrait($configuration);
 

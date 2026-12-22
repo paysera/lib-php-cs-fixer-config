@@ -306,7 +306,7 @@ PHP,
         }
     }
 
-    private function replaceWithIfNeeded(ContextualToken $token, string $replacement = null): void
+    private function replaceWithIfNeeded(ContextualToken $token, ?string $replacement = null): void
     {
         if ($replacement === null) {
             $token->previousToken()->setNextContextualToken($token->getNextToken());

@@ -118,7 +118,7 @@ PHP,
     private function processToken(
         ContextualToken $token,
         ImportedClasses $importedClasses,
-        ContextualToken $lastNamespaceToken = null
+        ?ContextualToken $lastNamespaceToken = null
     ) {
         if ($token->isGivenKind(T_DOC_COMMENT) && $lastNamespaceToken !== null) {
             $this->fixDocBlockContent(
@@ -225,7 +225,7 @@ PHP,
     private function insertUseStatement(
         ContextualToken $lastNamespaceToken,
         string $useStatementContent,
-        string $importAs = null
+        ?string $importAs = null
     ) {
         $possibleUseToken = $lastNamespaceToken->nextNonWhitespaceToken();
         if ($possibleUseToken->isGivenKind(T_USE)) {
@@ -239,7 +239,7 @@ PHP,
         $this->insertImport($insertAtToken, $useStatementContent, $importAs);
     }
 
-    private function insertImport(ContextualToken $insertAtToken, string $import, string $importAs = null)
+    private function insertImport(ContextualToken $insertAtToken, string $import, ?string $importAs = null)
     {
         $tokens = [];
         $tokens[] = new ContextualToken([T_USE, 'use']);

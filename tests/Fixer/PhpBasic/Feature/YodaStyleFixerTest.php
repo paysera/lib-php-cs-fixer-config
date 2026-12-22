@@ -11,7 +11,7 @@ final class YodaStyleFixerTest extends AbstractPayseraFixerTestCase
     /**
      * @dataProvider provideCases
      */
-    public function testFix(string $expected, string $input = null)
+    public function testFix(string $expected, ?string $input = null)
     {
         $this->fixer->configure(['equal' => false, 'identical' => false, 'less_and_greater' => false]);
         $this->doTest($expected, $input);

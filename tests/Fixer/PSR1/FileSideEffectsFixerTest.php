@@ -13,7 +13,7 @@ final class FileSideEffectsFixerTest extends AbstractPayseraFixerTestCase
     /**
      * @dataProvider provideFixCases
      */
-    public function testFix(string $expected, string $input = null)
+    public function testFix(string $expected, ?string $input = null)
     {
         $this->doTest($expected, $input);
     }

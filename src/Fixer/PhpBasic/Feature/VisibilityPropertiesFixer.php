@@ -114,7 +114,7 @@ PHP,
         return $tokens->isAnyTokenKindsFound([T_PUBLIC, T_PRIVATE, T_PROTECTED, T_VARIABLE, T_STRING]);
     }
 
-    public function configure(array $configuration = null): void
+    public function configure(?array $configuration = null): void
     {
         $this->configureConfigurableFixerTrait($configuration);
 

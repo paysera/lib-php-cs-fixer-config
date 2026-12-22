@@ -64,7 +64,7 @@ class Parser
     private function groupItems(
         ItemInterface $prefixItem,
         string $endTokenValue,
-        string $abortOnToken = null
+        ?string $abortOnToken = null
     ): ?ItemInterface {
         $contents = [];
 

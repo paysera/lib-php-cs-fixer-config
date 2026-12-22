@@ -83,7 +83,7 @@ PHP,
         return $tokens->isTokenKindFound(T_OPEN_TAG);
     }
 
-    public function configure(array $configuration = null): void
+    public function configure(?array $configuration = null): void
     {
         $this->configureConfigurableFixerTrait($configuration);
 
@@ -138,7 +138,7 @@ PHP,
         ContextualToken $firstToken,
         int $lineLength,
         int $maxTokenLength,
-        array $newLineParts = null
+        ?array $newLineParts = null
     ) {
         if ($lineLength <= $this->hardLimit || $newLineParts === null) {
             return;

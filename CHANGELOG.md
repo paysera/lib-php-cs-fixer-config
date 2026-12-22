@@ -11,6 +11,16 @@ Semantic Versioning is maintained only for the following:
 The fixers themselves can change their behavior on any update.
 New fixers could be added with minor releases, this would require changes in configuration if migration mode is used.
 
+## 3.2.1
+
+### Changed
+- `PhpCsFixerConfigProvider::copyPhpCs()` copies the files with PHP's own `copy()` and no longer uses `symfony/filesystem`,
+  which `composer.json` did not declare. It still leaves a project's file alone unless the default one is newer.
+  If a file cannot be copied, it throws `RuntimeException` instead of Symfony's `IOException`, which extends it.
+
+### Fixed
+- The fixers no longer trigger PHP 8.4's "Implicitly marking parameter as nullable is deprecated" notices.
+
 ## 3.2.0
 
 ### Added
