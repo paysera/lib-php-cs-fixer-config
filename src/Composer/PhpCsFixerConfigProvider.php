@@ -37,6 +37,6 @@ class PhpCsFixerConfigProvider
         }
 
         // Keeps a file that nobody edited older than the default file of the next release
-        touch($fileName, $modifiedAt);
+        @touch($fileName, $modifiedAt);
     }
 }
