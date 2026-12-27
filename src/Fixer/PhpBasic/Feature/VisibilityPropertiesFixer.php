@@ -265,6 +265,9 @@ PHP,
 
         for ($i = 0; $i < 4; $i++) {
             $previousTokenIndex = $tokens->getPrevMeaningfulToken($index);
+            if ($previousTokenIndex === null) {
+                break;
+            }
             $previousTokens[] = $tokens[$previousTokenIndex];
             $index = $previousTokenIndex;
         }

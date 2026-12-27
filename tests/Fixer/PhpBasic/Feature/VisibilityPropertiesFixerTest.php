@@ -158,6 +158,14 @@ final class VisibilityPropertiesFixerTest extends AbstractPayseraFixerTestCase
                     }
                 }'
             ],
+            'variable at the start of a file without a class' => [
+                '<?php
+
+$messages[\'key\'] = \'value\';
+
+return $messages;
+',
+            ],
         ];
     }
 
