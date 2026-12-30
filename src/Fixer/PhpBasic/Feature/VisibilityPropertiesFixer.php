@@ -205,7 +205,8 @@ PHP,
             }
 
             if (
-                $token->isGivenKind(T_STRING)
+                $classNamespace !== null
+                && $token->isGivenKind(T_STRING)
                 && $tokens[$previousTokenIndex]->isGivenKind(T_OBJECT_OPERATOR)
                 && (
                     $tokens[$nextTokenIndex]->isGivenKind(T_OBJECT_OPERATOR)
@@ -261,6 +262,7 @@ PHP,
     private function getPropertyVariable(Tokens $tokens, int $key, bool $propertyExclusion): ?string
     {
         /** @var array<Token> $previousTokens */
+        $previousTokens = [];
         $index = $key;
 
         for ($i = 0; $i < 4; $i++) {

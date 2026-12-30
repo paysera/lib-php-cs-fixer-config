@@ -166,6 +166,16 @@ $messages[\'key\'] = \'value\';
 return $messages;
 ',
             ],
+            'property of $this in a file without a class' => [
+                '<?php
+
+$this->title = \'x\';
+',
+            ],
+            'property of $this in a template' => [
+                '<p><?php echo $this->title ?></p>
+',
+            ],
         ];
     }
 

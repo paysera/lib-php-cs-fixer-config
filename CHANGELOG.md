@@ -15,7 +15,7 @@ New fixers could be added with minor releases, this would require changes in con
 
 ### Fixed
 - `Paysera/php_basic_feature_visibility_properties` no longer stops with an error on a file without a class
-  that starts with a variable, such as a translation file.
+  that starts with a variable, such as a translation file, or uses a property of `$this`, such as a template.
 
 ## 3.2.1
 
