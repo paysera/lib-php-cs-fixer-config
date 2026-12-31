@@ -192,7 +192,8 @@ PHP,
                 $previousTokenIndex = $tokens->getPrevNonWhitespace($key);
                 $previousPreviousTokenIndex = $tokens->getPrevNonWhitespace($previousTokenIndex);
                 if (
-                    $tokens[$previousTokenIndex]->getContent() === '{'
+                    $classNamespace !== null
+                    && $tokens[$previousTokenIndex]->getContent() === '{'
                     && $tokens[$previousPreviousTokenIndex]->isGivenKind(T_OBJECT_OPERATOR)
                 ) {
                     $this->insertComment(
@@ -205,7 +206,8 @@ PHP,
             }
 
             if (
-                $token->isGivenKind(T_STRING)
+                $classNamespace !== null
+                && $token->isGivenKind(T_STRING)
                 && $tokens[$previousTokenIndex]->isGivenKind(T_OBJECT_OPERATOR)
                 && (
                     $tokens[$nextTokenIndex]->isGivenKind(T_OBJECT_OPERATOR)
@@ -261,10 +263,14 @@ PHP,
     private function getPropertyVariable(Tokens $tokens, int $key, bool $propertyExclusion): ?string
     {
         /** @var array<Token> $previousTokens */
+        $previousTokens = [];
         $index = $key;
 
         for ($i = 0; $i < 4; $i++) {
             $previousTokenIndex = $tokens->getPrevMeaningfulToken($index);
+            if ($previousTokenIndex === null) {
+                break;
+            }
             $previousTokens[] = $tokens[$previousTokenIndex];
             $index = $previousTokenIndex;
         }
@@ -307,6 +313,9 @@ PHP,
         $comment = '// TODO: "' . $propertyName . '" - ' . $convention;
 
         do {
+            if (!isset($tokens[$insertIndex]) || $tokens[$insertIndex]->isGivenKind(T_INLINE_HTML)) {
+                return;
+            }
             $token = $tokens[$insertIndex++];
         } while (!substr_count($token->getContent(), "\n"));
 

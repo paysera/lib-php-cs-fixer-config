@@ -158,6 +158,42 @@ final class VisibilityPropertiesFixerTest extends AbstractPayseraFixerTestCase
                     }
                 }'
             ],
+            'variable at the start of a file without a class' => [
+                '<?php
+
+$messages[\'key\'] = \'value\';
+
+return $messages;
+',
+            ],
+            'property of $this in a file without a class' => [
+                '<?php
+
+$this->title = \'x\';
+',
+            ],
+            'property of $this in a template' => [
+                '<p><?php echo $this->title ?></p>
+',
+            ],
+            'dynamic property in a template' => [
+                '<div>
+<p><?php echo $o->{$n} ?></p>
+</div>
+',
+            ],
+            'dynamic property in a file without a class and without a newline at the end' => [
+                '<?php
+$o->{$n} = 1;',
+            ],
+            'dynamic property in a template with a namespace' => [
+                '<?php namespace Sample; ?>
+<p><?php echo $o->{$n} ?></p>
+',
+            ],
+            'undefined property in a one-line class without a newline at the end' => [
+                '<?php class Sample { public function run() { $this->title = 1; } }',
+            ],
         ];
     }
 

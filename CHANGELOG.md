@@ -11,6 +11,15 @@ Semantic Versioning is maintained only for the following:
 The fixers themselves can change their behavior on any update.
 New fixers could be added with minor releases, this would require changes in configuration if migration mode is used.
 
+## 3.2.2
+
+### Fixed
+- `Paysera/php_basic_feature_visibility_properties` no longer stops with an error on a file without a class
+  that starts with a variable, such as a translation file, or uses a property of `$this`, such as a template.
+  It checks undefined and dynamic properties only in a file with a class or a namespace.
+- `Paysera/php_basic_feature_visibility_properties` no longer writes its comment into the HTML of a template,
+  and no longer stops with an error when the line to comment is the last one and has no newline.
+
 ## 3.2.1
 
 ### Changed
