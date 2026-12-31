@@ -192,7 +192,8 @@ PHP,
                 $previousTokenIndex = $tokens->getPrevNonWhitespace($key);
                 $previousPreviousTokenIndex = $tokens->getPrevNonWhitespace($previousTokenIndex);
                 if (
-                    $tokens[$previousTokenIndex]->getContent() === '{'
+                    $classNamespace !== null
+                    && $tokens[$previousTokenIndex]->getContent() === '{'
                     && $tokens[$previousPreviousTokenIndex]->isGivenKind(T_OBJECT_OPERATOR)
                 ) {
                     $this->insertComment(
@@ -312,6 +313,9 @@ PHP,
         $comment = '// TODO: "' . $propertyName . '" - ' . $convention;
 
         do {
+            if (!isset($tokens[$insertIndex]) || $tokens[$insertIndex]->isGivenKind(T_INLINE_HTML)) {
+                return;
+            }
             $token = $tokens[$insertIndex++];
         } while (!substr_count($token->getContent(), "\n"));
 
